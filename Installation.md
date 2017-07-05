@@ -22,10 +22,10 @@ Open your project's `composer.json` file and put following line to `require` sec
 Run the composer update command in your command line interface:
 
 ```shell
-$ composer update
+composer update
 ```
 
-> *__Note__: Instead of performing the above two steps, you can perform faster with the `$ composer require jackiedo/log-reader:2.*` command in your command line interface.*
+> *__Note__: Instead of performing the above two steps, you can perform faster with the `composer require jackiedo/log-reader:2.*` command in your command line interface.*
 
 ##### Step 3: Adding service provider.
 Once update operation completes, the third step is add the service provider. Open the app configuration file (usually is `config/app.php`), and add a new line to the providers array:
@@ -51,7 +51,7 @@ Also in above configuration file, add the follow line to the section `aliases`:
 Please run the artisan publish command compatible with your version of Laravel. For example, on Laravel 5+ will be:
 
 ```shell
-$ php artisan vendor:publish --provider="Jackiedo\LogReader\LogReaderServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Jackiedo\LogReader\LogReaderServiceProvider" --tag="config"
 ```
 
 After that, you can set configuration for Laravel Log Reader with file `config/log-reader.php`
