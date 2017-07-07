@@ -1,4 +1,5 @@
 ### Usage overview
+***
 * [The LogReader facade](#the-logreader-facade)
 * [Dependency injection](#dependency-injection)
 * [Getting all the log entries](#getting-all-the-log-entries)
