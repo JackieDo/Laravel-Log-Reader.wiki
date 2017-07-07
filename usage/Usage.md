@@ -2,7 +2,7 @@
 Laravel Log Reader has a facade with name is `Jackiedo\LogReader\Facades\LogReader`. You can do any operation with Log Reader through this facade.
 
 ### Dependency injection
-In version 2.x, it's possibly to use dependency injection to inject an instance of the LogReader class into your controller or other class. Example:
+In version 2.x, we're possibly to use dependency injection to inject an instance of the LogReader class into your controller or other class. Example:
 
 ```php
 <?php namespace App\Http\Controllers;
