@@ -377,10 +377,10 @@ These parameters are very useful for flexible paging. Take a look at the followi
     }
     ...
 
-### Setting your own log parser
+### Using your own log parser
 Laravel Log Reader has a parser to use to analyze your log files. If you want to use your own parser, you need to follow these steps:
 
-- First, the class of your log parser must implements the `Jackiedo\LogReader\Contracts\LogParser` interface:
+- First, create the class of your log parser, and your class must implements the `Jackiedo\LogReader\Contracts\LogParser` interface:
 
 ```php
 <?php namespace YourNamespace;
@@ -393,11 +393,41 @@ class YourOwnLogParser implements LogParser {
 
 ```
 
+> *__Note__: You can refer to the 'Jackiedo\LogReader\LogParser' class to get creative for your own parser*
+
 - Next step, change the parser with the `setLogParser()` method:
 
 ```php
 $parser = new \YourNamespace\YourOwnLogParser;
 LogReader::setLogParser($parser)->get();
+```
+
+### Setting the default log parser
+If you are bothered with specifying the parser each time you use LogReader in your source code, you can simply specify that parser in the package's config file as follow:
+
+- Publish the config file. (See at [here](https://github.com/JackieDo/Laravel-Log-Reader/wiki/Installation#step-5-publishing-package-configuration-file))
+- Add your log parser class (with full namespace) into the `default_log_parser` key.
+
+Example:
+```php
+<?php
+
+return array(
+    ...
+    /*
+    |--------------------------------------------------------------------------
+    | Default log parser
+    |--------------------------------------------------------------------------
+    |
+    | This is the default class used to parse log entries.
+    |
+    | If this setting is not set, the 'Jackiedo\LogReader\LogParser' class will
+    | be used.
+    |
+    */
+
+    'default_log_parser' => '\YourNamespace\YourOwnLogParser'
+    ...
 ```
 
 ### Setting your own log path

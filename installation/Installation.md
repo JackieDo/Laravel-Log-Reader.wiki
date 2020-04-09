@@ -4,7 +4,7 @@ Currently, there are two branches of Laravel Log Reader is compatible with the f
 | Package version                                                        | Laravel version  |
 | ---------------------------------------------------------------------- | ---------------- |
 | [1.*](https://github.com/JackieDo/Laravel-Log-Reader/tree/version-1.x) | 4.2              |
-| [2.*](https://github.com/JackieDo/Laravel-Log-Reader/tree/version-2.x) | 5.x              |
+| [2.*](https://github.com/JackieDo/Laravel-Log-Reader/tree/version-2.x) | 5.x or later     |
 
 > *__Note__: Please note about the versioning of this package, which is very important as you proceed with installing the appropriate version for your application. This document will help you install this package on Laravel 5+.*
 
@@ -38,12 +38,16 @@ Once update operation completes, the third step is add the service provider. Ope
 ),
 ```
 
+> *__Note__: If you are using Laravel 5.5 or later, with the Package Discovery feature, you do not need to do this step*
+
 ##### Step 4: Register the facade.
 Also in above configuration file, add the follow line to the section `aliases`:
 
 ```
 'LogReader' => Jackiedo\LogReader\Facades\LogReader::class,
 ```
+
+> *__Note__: If you are using Laravel 5.5 or later, with the Package Discovery feature, you do not need to do this step*
 
 ##### Step 5: Publishing package configuration file.
 > *This step is optional, but you should do this to can configure the Log Reader configuration later.*
